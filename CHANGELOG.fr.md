@@ -1,6 +1,9 @@
 # Blue Connect Local - Journal des modifications
 
-## 1.4.0
+Toutes les modifications notables du projet sont documentées dans ce fichier.
+Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
+
+## [1.4.0] — 2026-11-14
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
@@ -37,7 +40,7 @@ pH haute résolution (l'application officielle affiche 0,1), calibration de l'OR
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
-## 1.3.1
+## [1.3.1] — 2026-11-05
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
@@ -59,7 +62,7 @@ pH haute résolution (l'application officielle affiche 0,1), calibration de l'OR
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
-## 1.3.0
+## [1.3.0] — 2026-10-16
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
@@ -89,7 +92,7 @@ pH haute résolution (l'application officielle affiche 0,1), calibration de l'OR
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
-## 1.2.0
+## [1.2.0] — 2026-09-29
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
@@ -136,7 +139,7 @@ Cette version est entièrement consacrée à la robustesse : les problèmes de t
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
-## 1.1.1
+## [1.1.1] — 2026-08-27
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
@@ -160,7 +163,7 @@ Cette version est entièrement consacrée à la robustesse : les problèmes de t
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
-## 1.1.0
+## [1.1.0] — 2026-08-24
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
@@ -182,7 +185,7 @@ Cette version est entièrement consacrée à la robustesse : les problèmes de t
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
-## 1.0.3
+## [1.0.3] — 2026-07-16
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
@@ -191,7 +194,7 @@ Cette version est entièrement consacrée à la robustesse : les problèmes de t
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
-## 1.0.2
+## [1.0.2] — 2026-07-13
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
@@ -200,7 +203,7 @@ Cette version est entièrement consacrée à la robustesse : les problèmes de t
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
-## 1.0.1
+## [1.0.1] — 2026-07-13
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
@@ -213,7 +216,7 @@ Cette version est entièrement consacrée à la robustesse : les problèmes de t
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
-## 1.0.0
+## [1.0.0] — 2026-07-12
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 

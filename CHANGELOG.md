@@ -1,6 +1,9 @@
 # Blue Connect Local - Changelog
 
-## 1.4.0
+All notable changes to this project are documented in this file.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [1.4.0] — 2026-11-14
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
@@ -37,7 +40,7 @@ High-resolution pH (the official app shows 0.1), ORP calibration, and calibratio
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
-## 1.3.1
+## [1.3.1] — 2026-11-05
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
@@ -59,7 +62,7 @@ High-resolution pH (the official app shows 0.1), ORP calibration, and calibratio
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
-## 1.3.0
+## [1.3.0] — 2026-10-16
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
@@ -89,7 +92,7 @@ High-resolution pH (the official app shows 0.1), ORP calibration, and calibratio
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
-## 1.2.0
+## [1.2.0] — 2026-09-29
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
@@ -136,7 +139,7 @@ This release is all about robustness: Bluetooth retry, shutdown and re-authentic
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
-## 1.1.1
+## [1.1.1] — 2026-08-27
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
@@ -160,7 +163,7 @@ This release is all about robustness: Bluetooth retry, shutdown and re-authentic
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
-## 1.1.0
+## [1.1.0] — 2026-08-24
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
@@ -182,7 +185,7 @@ This release is all about robustness: Bluetooth retry, shutdown and re-authentic
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
-## 1.0.3
+## [1.0.3] — 2026-07-16
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
@@ -191,7 +194,7 @@ This release is all about robustness: Bluetooth retry, shutdown and re-authentic
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
-## 1.0.2
+## [1.0.2] — 2026-07-13
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
@@ -200,7 +203,7 @@ This release is all about robustness: Bluetooth retry, shutdown and re-authentic
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
-## 1.0.1
+## [1.0.1] — 2026-07-13
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
@@ -213,7 +216,7 @@ This release is all about robustness: Bluetooth retry, shutdown and re-authentic
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
-## 1.0.0
+## [1.0.0] — 2026-07-12
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
