@@ -5,7 +5,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [1.4.0] — 2026-11-14
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 High-resolution pH (the official app shows 0.1), ORP calibration, and calibrations you can send to the probe from Home Assistant.
 
@@ -38,11 +38,11 @@ High-resolution pH (the official app shows 0.1), ORP calibration, and calibratio
 ### 🧰 Maintenance
 - Tests: 786 (565 before), 100 % coverage, on Home Assistant 2026.10.4 with Python 3.14.
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ## [1.3.1] — 2026-11-05
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ### 🐛 Bug fixes
 - **Blue Connect Plus: an 8-character access key is now accepted** ([#6](https://github.com/Adrien40/ha-blue-connect-local/issues/6)). Version 1.3.0 required exactly 9 characters. On a Plus, the key is the *Access key* shown in the Blueriiot app.
@@ -60,11 +60,11 @@ High-resolution pH (the official app shows 0.1), ORP calibration, and calibratio
 ### 🙏 Acknowledgements
 - Thanks to [@tomvleminckx-cmd](https://github.com/tomvleminckx-cmd) for his report ([#6](https://github.com/Adrien40/ha-blue-connect-local/issues/6)) and for testing on his Blue Connect Plus.
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ## [1.3.0] — 2026-10-16
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ### ✨ New features
 - **Blueriiot support (Blue Connect Plus)**: the profile is detected on each connection and the probe is decoded like a ZODIAC one (temperature, pH, ORP, conductivity, salinity, battery). Active Mode only (access code required).
@@ -90,11 +90,11 @@ High-resolution pH (the official app shows 0.1), ORP calibration, and calibratio
 ### 🙏 Acknowledgements
 - Thanks to [@vinzgithub](https://github.com/vinzgithub), contributor, for his pull request [#5](https://github.com/Adrien40/ha-blue-connect-local/pull/5) (leads on the Blueriiot protocol) and for testing on his Blue Connect Plus.
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ## [1.2.0] — 2026-09-29
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 This release is all about robustness: Bluetooth retry, shutdown and re-authentication issues are fixed, a **Raw ORP** diagnostic sensor joins the raw pH one, and the test suite grew from 40 to ~400 tests.
 
@@ -137,11 +137,11 @@ This release is all about robustness: Bluetooth retry, shutdown and re-authentic
 - `README.md` / `README.fr.md`: minimum Home Assistant version, raw ORP, new *Scheduled Analyses* section, missing entities in the table, and license / CI / quality scale badges.
 - `calibration_help.md` / `calibration_help.fr.md`: proper English version of the guide, language links, and link from the README.
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ## [1.1.1] — 2026-08-27
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ### ✨ New features
 - **Instant invalid access code detection**: the auth status is read directly from the probe, so *Invalid access code* is reported within seconds instead of after the ~2×60 s timeout (with a 0.5 s confirmation re-read to avoid false positives on high-latency BLE proxies). New `auth_failed` state on the Bluetooth Status sensor.
@@ -161,11 +161,11 @@ This release is all about robustness: Bluetooth retry, shutdown and re-authentic
 ### 🙏 Acknowledgements
 - Thanks to @alexdelprete for his help, suggestions and testing.
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ## [1.1.0] — 2026-08-24
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ### ✨ New features
 - Automatic model detection (Blue Connect **Gold** or **Silver**): in active mode from the hardware SKU and in fully passive mode by analysing the BLE frame. The detected model is shown from the setup screen, right at Bluetooth discovery.
@@ -183,29 +183,29 @@ This release is all about robustness: Bluetooth retry, shutdown and re-authentic
 - After updating from 1.0.3, the former *Model Number (SKU)* and *Serial Number* sensors appear as unavailable: open the entity > gear icon > **Delete** (1.1.1 cleans them up automatically).
 - Blue Connect Silver: a Conductivity entity that was already active stays visible and shows *Unknown*; disable or hide it under **Settings** > **Devices & Services** > **Entities** (1.1.1 does it automatically).
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ## [1.0.3] — 2026-07-16
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ### ✨ New features
 - Automatic **Blue Connect Silver** detection, based on the BLE name prefix `BC3-QX25001952`.
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ## [1.0.2] — 2026-07-13
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ### 🐛 Bug fixes
 - Hotfix: the version number in `manifest.json` had been overlooked in 1.0.1; HACS and Home Assistant now display the right version. No other code change.
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ## [1.0.1] — 2026-07-13
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ### 🧰 Maintenance
 - Under-the-hood release, no visible feature.
@@ -214,13 +214,13 @@ This release is all about robustness: Bluetooth retry, shutdown and re-authentic
 - CI: a GitHub Actions workflow (`tests.yaml`) runs the tests on every change.
 - Removed dead code (unreachable conditions) in the calibration validation.
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ## [1.0.0] — 2026-07-12
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ### ✨ New features
 - First stable release.
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬

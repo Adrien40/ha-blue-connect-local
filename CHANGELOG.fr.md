@@ -5,7 +5,7 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ## [1.4.0] — 2026-11-14
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 pH haute résolution (l'application officielle affiche 0,1), calibration de l'ORP, et calibrations que vous pouvez envoyer à la sonde depuis Home Assistant.
 
@@ -38,11 +38,11 @@ pH haute résolution (l'application officielle affiche 0,1), calibration de l'OR
 ### 🧰 Maintenance
 - Tests : 786 (565 auparavant), couverture de 100 %, sur Home Assistant 2026.10.4 avec Python 3.14.
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ## [1.3.1] — 2026-11-05
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ### 🐛 Corrections
 - **Blue Connect Plus : une clé d'accès de 8 caractères est désormais acceptée** ([#6](https://github.com/Adrien40/ha-blue-connect-local/issues/6)). La version 1.3.0 exigeait exactement 9 caractères. Sur un Plus, la clé est la *Clé d'accès* affichée dans l'application Blueriiot.
@@ -60,11 +60,11 @@ pH haute résolution (l'application officielle affiche 0,1), calibration de l'OR
 ### 🙏 Remerciements
 - Merci à [@tomvleminckx-cmd](https://github.com/tomvleminckx-cmd) pour son rapport ([#6](https://github.com/Adrien40/ha-blue-connect-local/issues/6)) et ses tests sur son Blue Connect Plus.
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ## [1.3.0] — 2026-10-16
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ### ✨ Nouveautés
 - **Support Blueriiot (Blue Connect Plus)** : le profil est détecté à chaque connexion et la sonde est décodée comme une ZODIAC (température, pH, Redox, conductivité, salinité, batterie). Mode Actif uniquement (code d'accès requis).
@@ -90,11 +90,11 @@ pH haute résolution (l'application officielle affiche 0,1), calibration de l'OR
 ### 🙏 Remerciements
 - Merci à [@vinzgithub](https://github.com/vinzgithub), contributeur, pour sa pull request [#5](https://github.com/Adrien40/ha-blue-connect-local/pull/5) (pistes sur le protocole Blueriiot) et pour ses tests sur son Blue Connect Plus.
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ## [1.2.0] — 2026-09-29
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 Cette version est entièrement consacrée à la robustesse : les problèmes de tentatives Bluetooth, de déchargement et de ré-authentification sont corrigés, un capteur de diagnostic **Redox Brut** rejoint le pH brut, et la suite de tests passe de 40 à ~400 tests.
 
@@ -137,11 +137,11 @@ Cette version est entièrement consacrée à la robustesse : les problèmes de t
 - `README.md` / `README.fr.md` : version minimale de Home Assistant, Redox brut, nouvelle section *Analyses planifiées*, entités manquantes dans le tableau, et badges de licence / CI / échelle de qualité.
 - `calibration_help.md` / `calibration_help.fr.md` : vraie version anglaise du guide, liens entre les langues et lien depuis le README.
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ## [1.1.1] — 2026-08-27
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ### ✨ Nouveautés
 - **Détection instantanée d'un code d'accès invalide** : l'état d'authentification est lu directement sur la sonde, donc *Code d'accès invalide* est signalé en quelques secondes au lieu d'attendre le délai d'environ 2×60 s (avec une relecture de confirmation à 0,5 s pour éviter les faux positifs sur les proxys BLE à forte latence). Nouvel état `auth_failed` sur le capteur État Bluetooth.
@@ -161,11 +161,11 @@ Cette version est entièrement consacrée à la robustesse : les problèmes de t
 ### 🙏 Remerciements
 - Merci à @alexdelprete pour son aide, ses suggestions et ses tests.
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ## [1.1.0] — 2026-08-24
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ### ✨ Nouveautés
 - Détection automatique du modèle (Blue Connect **Gold** ou **Silver**) : en mode actif via le SKU matériel et en mode entièrement passif en analysant la trame BLE. Le modèle détecté s'affiche dès l'écran de configuration, à la découverte Bluetooth.
@@ -183,29 +183,29 @@ Cette version est entièrement consacrée à la robustesse : les problèmes de t
 - Après la mise à jour depuis la 1.0.3, les anciens capteurs *Modèle (SKU)* et *Numéro de série* apparaissent comme indisponibles : ouvrez l'entité > icône engrenage > **Supprimer** (la 1.1.1 les nettoie automatiquement).
 - Blue Connect Silver : une entité Conductivité déjà active reste visible avec la valeur *Inconnu* ; désactivez-la ou masquez-la dans **Paramètres** > **Appareils et services** > **Entités** (la 1.1.1 le fait automatiquement).
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ## [1.0.3] — 2026-07-16
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ### ✨ Nouveautés
 - Détection automatique du **Blue Connect Silver**, à partir du préfixe de nom BLE `BC3-QX25001952`.
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ## [1.0.2] — 2026-07-13
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ### 🐛 Corrections
 - Correctif : le numéro de version de `manifest.json` avait été oublié en 1.0.1 ; HACS et Home Assistant affichent maintenant la bonne version. Aucun autre changement de code.
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ## [1.0.1] — 2026-07-13
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ### 🧰 Maintenance
 - Version « sous le capot », sans nouveauté visible.
@@ -214,13 +214,13 @@ Cette version est entièrement consacrée à la robustesse : les problèmes de t
 - CI : un workflow GitHub Actions (`tests.yaml`) lance les tests à chaque modification.
 - Suppression du code mort (conditions inatteignables) dans la validation de calibration.
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ## [1.0.0] — 2026-07-12
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ### ✨ Nouveautés
 - Première version stable.
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
