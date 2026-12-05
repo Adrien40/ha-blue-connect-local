@@ -1,9 +1,10 @@
-[![English](https://img.shields.io/badge/Language-English-red)](https://github.com/Adrien40/ha-blue-connect-local/blob/main/README.md) [![Français](https://img.shields.io/badge/Langue-Fran%C3%A7ais-blue)](https://github.com/Adrien40/ha-blue-connect-local/blob/main/README.fr.md)
+[![English](https://img.shields.io/badge/Language-English-red)](README.md) [![Français](https://img.shields.io/badge/Langue-Fran%C3%A7ais-blue)](README.fr.md)
 
 # Blue Connect Local pour Home Assistant 🐬
-[![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/hacs/integration)
+[![hacs_badge](https://img.shields.io/badge/HACS-Custom-0288D1.svg)](https://github.com/hacs/integration)
+[![CodeQL](https://github.com/Adrien40/ha-blue-connect-local/actions/workflows/codeql.yaml/badge.svg)](https://github.com/Adrien40/ha-blue-connect-local/actions/workflows/codeql.yaml)
 [![GitHub Release](https://img.shields.io/github/v/release/Adrien40/ha-blue-connect-local)](https://github.com/Adrien40/ha-blue-connect-local/releases)
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://github.com/Adrien40/ha-blue-connect-local/blob/main/LICENSE)
+[![License: GPL v3](https://img.shields.io/badge/Licence-GPLv3-blue.svg)](https://github.com/Adrien40/ha-blue-connect-local/blob/main/LICENSE)
 [![Tests](https://img.shields.io/github/actions/workflow/status/Adrien40/ha-blue-connect-local/tests.yaml?branch=main&label=tests)](https://github.com/Adrien40/ha-blue-connect-local/actions/workflows/tests.yaml)
 [![HACS](https://img.shields.io/github/actions/workflow/status/Adrien40/ha-blue-connect-local/hacs.yaml?branch=main&label=hacs)](https://github.com/Adrien40/ha-blue-connect-local/actions/workflows/hacs.yaml)
 [![Hassfest](https://img.shields.io/github/actions/workflow/status/Adrien40/ha-blue-connect-local/hassfest.yaml?branch=main&label=hassfest)](https://github.com/Adrien40/ha-blue-connect-local/actions/workflows/hassfest.yaml)
@@ -108,6 +109,8 @@ Blue Connect Local permet de remplacer le cloud par une solution de **local cont
 ---
 
 ### 🚀 Installation
+
+[![Ouvrir dans HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Adrien40&repository=ha-blue-connect-local&category=integration)
 
 #### Via le Marketplace (Home Assistant à partir de la 2026.11)
 Depuis la 2026.11, HACS est intégré à Home Assistant sous le nom de **Marketplace**. Ce dépôt n'étant pas (encore) dans son catalogue, ajoutez-le depuis son lien. Cliquez sur ce bouton pour ouvrir le Marketplace, puis continuez à l'étape 2 :

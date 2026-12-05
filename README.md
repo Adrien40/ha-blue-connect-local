@@ -1,7 +1,8 @@
-[![Français](https://img.shields.io/badge/Langue-Fran%C3%A7ais-blue)](https://github.com/Adrien40/ha-blue-connect-local/blob/main/README.fr.md) [![English](https://img.shields.io/badge/Language-English-red)](https://github.com/Adrien40/ha-blue-connect-local/blob/main/README.md)
+[![Français](https://img.shields.io/badge/Langue-Fran%C3%A7ais-blue)](README.fr.md) [![English](https://img.shields.io/badge/Language-English-red)](README.md)
 
 # Blue Connect Local for Home Assistant 🐬
-[![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/hacs/integration)
+[![hacs_badge](https://img.shields.io/badge/HACS-Custom-0288D1.svg)](https://github.com/hacs/integration)
+[![CodeQL](https://github.com/Adrien40/ha-blue-connect-local/actions/workflows/codeql.yaml/badge.svg)](https://github.com/Adrien40/ha-blue-connect-local/actions/workflows/codeql.yaml)
 [![GitHub Release](https://img.shields.io/github/v/release/Adrien40/ha-blue-connect-local)](https://github.com/Adrien40/ha-blue-connect-local/releases)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://github.com/Adrien40/ha-blue-connect-local/blob/main/LICENSE)
 [![Tests](https://img.shields.io/github/actions/workflow/status/Adrien40/ha-blue-connect-local/tests.yaml?branch=main&label=tests)](https://github.com/Adrien40/ha-blue-connect-local/actions/workflows/tests.yaml)
@@ -108,6 +109,8 @@ Blue Connect Local replaces the cloud with a **local control** solution, while o
 ---
 
 ### 🚀 Installation
+
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Adrien40&repository=ha-blue-connect-local&category=integration)
 
 #### Via the Marketplace (Home Assistant 2026.11 and later)
 Since 2026.11, HACS is built into Home Assistant as the **Marketplace**. This repository isn't (yet) in its catalog, so add it from its link. Click this button to open the Marketplace, then continue at step 2:
