@@ -11,7 +11,7 @@
 [![Typing](https://img.shields.io/github/actions/workflow/status/Adrien40/ha-blue-connect-local/mypy.yaml?branch=main&label=mypy%20--strict)](https://github.com/Adrien40/ha-blue-connect-local/actions/workflows/mypy.yaml)
 [![HACS](https://img.shields.io/github/actions/workflow/status/Adrien40/ha-blue-connect-local/hacs.yaml?branch=main&label=hacs)](https://github.com/Adrien40/ha-blue-connect-local/actions/workflows/hacs.yaml)
 [![Hassfest](https://img.shields.io/github/actions/workflow/status/Adrien40/ha-blue-connect-local/hassfest.yaml?branch=main&label=hassfest)](https://github.com/Adrien40/ha-blue-connect-local/actions/workflows/hassfest.yaml)
-[![CodeQL](https://github.com/Adrien40/ha-blue-connect-local/actions/workflows/codeql.yaml/badge.svg)](https://github.com/Adrien40/ha-blue-connect-local/actions/workflows/codeql.yaml)
+[![CodeQL](https://img.shields.io/github/actions/workflow/status/Adrien40/ha-blue-connect-local/codeql.yaml?branch=main&label=codeql)](https://github.com/Adrien40/ha-blue-connect-local/actions/workflows/codeql.yaml)
 [![Résolution du pH](https://img.shields.io/badge/pH-R%C3%A9solution%200.01-blueviolet)](#-ph-haute-résolution-blue-connect-zodiac-mode-actif)
 
 Si ce projet vous est utile, vous pouvez soutenir son développement 🙏
