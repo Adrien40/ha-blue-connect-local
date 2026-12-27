@@ -9,10 +9,16 @@
       "local_name": "B20*"
     }
   ],
+  "categories": [
+    "water.pools_spas"
+  ],
   "codeowners": [
     "@Adrien40"
   ],
   "config_flow": true,
+  "connectivity": [
+    "bluetooth"
+  ],
   "dependencies": [
     "bluetooth"
   ],
