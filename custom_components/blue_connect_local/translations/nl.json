@@ -125,7 +125,8 @@
     },
     "abort": {
       "already_configured": "⚠️ Dit apparaat is al geconfigureerd.",
-      "reauth_successful": "Herverificatie geslaagd"
+      "reauth_successful": "Herverificatie geslaagd",
+      "reconfigure_successful": "Herconfiguratie is geslaagd"
     }
   },
   "options": {

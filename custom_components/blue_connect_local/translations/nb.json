@@ -125,7 +125,8 @@
     },
     "abort": {
       "already_configured": "⚠️ Denne enheten er allerede konfigurert.",
-      "reauth_successful": "Re-autentisering var vellykket"
+      "reauth_successful": "Re-autentisering var vellykket",
+      "reconfigure_successful": "Rekonfigurering var vellykket"
     }
   },
   "options": {

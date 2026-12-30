@@ -3,6 +3,21 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.4.1] — 2026-12-30
+
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+
+### 🐛 Bug fixes
+- **Access code masked**: the access code input now uses a password selector (`TextSelectorType.PASSWORD`) in setup, re-authentication, reconfiguration, and options forms instead of plain text.
+- **Reconfigure device replacement**: changing the MAC address now migrates the entry's entity `unique_id`s and the device's Bluetooth identifiers/connections (preserving entity IDs, history, and automations), and updates or clears the old probe's `device_type` and `has_conductivity` traits.
+- **Bluetooth discovery conflict**: adding or reconfiguring to a probe with a pending Bluetooth discovery flow no longer aborts with `already_in_progress`.
+
+### 🧰 Maintenance
+- Added `reconfigure_successful` abort message in `strings.json` and all 19 translations.
+- Added `categories` and `connectivity` metadata to `manifest.json`.
+
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+
 ## [1.4.0] — 2026-11-14
 
 # 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬

@@ -3,6 +3,21 @@
 Toutes les modifications notables du projet sont documentées dans ce fichier.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [1.4.1] — 2026-12-30
+
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+
+### 🐛 Corrections
+- **Code d'accès masqué** : le champ code d'accès utilise désormais un sélecteur mot de passe (`TextSelectorType.PASSWORD`) dans les formulaires d'installation, ré-authentification, reconfiguration et options au lieu d'un texte en clair.
+- **Reconfiguration (remplacement de sonde)** : changer l'adresse MAC migre désormais les `unique_id` des entités et les identifiants/connexions Bluetooth de l'appareil (conservant les `entity_id`, l'historique et les automatisations), et met à jour ou efface les attributs `device_type` et `has_conductivity` de l'ancienne sonde.
+- **Conflit de découverte Bluetooth** : ajouter ou reconfigurer vers une sonde déjà détectée en Bluetooth n'échoue plus avec `already_in_progress`.
+
+### 🧰 Maintenance
+- Ajout du message d'arrêt `reconfigure_successful` dans `strings.json` et les 19 traductions.
+- Ajout des métadonnées `categories` et `connectivity` dans `manifest.json`.
+
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+
 ## [1.4.0] — 2026-11-14
 
 # 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬

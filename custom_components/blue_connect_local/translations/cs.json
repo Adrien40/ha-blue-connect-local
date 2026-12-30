@@ -125,7 +125,8 @@
     },
     "abort": {
       "already_configured": "⚠️ Toto zařízení je již nakonfigurováno.",
-      "reauth_successful": "Opětovné ověření bylo úspěšné"
+      "reauth_successful": "Opětovné ověření bylo úspěšné",
+      "reconfigure_successful": "Opětovná konfigurace byla úspěšná"
     }
   },
   "options": {

@@ -125,7 +125,8 @@
     },
     "abort": {
       "already_configured": "⚠️ To urządzenie jest już skonfigurowane.",
-      "reauth_successful": "Ponowne uwierzytelnienie powiodło się"
+      "reauth_successful": "Ponowne uwierzytelnienie powiodło się",
+      "reconfigure_successful": "Ponowna konfiguracja powiodła się"
     }
   },
   "options": {

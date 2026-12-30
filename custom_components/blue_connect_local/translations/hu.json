@@ -125,7 +125,8 @@
     },
     "abort": {
       "already_configured": "⚠️ Ez az eszköz már konfigurálva van.",
-      "reauth_successful": "Az újrahitelesítés sikeres volt"
+      "reauth_successful": "Az újrahitelesítés sikeres volt",
+      "reconfigure_successful": "Az újrakonfigurálás sikeres volt"
     }
   },
   "options": {

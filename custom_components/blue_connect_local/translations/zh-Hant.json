@@ -125,7 +125,8 @@
     },
     "abort": {
       "already_configured": "⚠️ 此裝置已完成設定。",
-      "reauth_successful": "重新驗證成功"
+      "reauth_successful": "重新驗證成功",
+      "reconfigure_successful": "重新設定成功"
     }
   },
   "options": {

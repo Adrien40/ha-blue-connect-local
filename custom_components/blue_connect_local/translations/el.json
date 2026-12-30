@@ -125,7 +125,8 @@
     },
     "abort": {
       "already_configured": "⚠️ Αυτή η συσκευή είναι ήδη διαμορφωμένη.",
-      "reauth_successful": "Η επανεπαλήθευση ήταν επιτυχής"
+      "reauth_successful": "Η επανεπαλήθευση ήταν επιτυχής",
+      "reconfigure_successful": "Η επαναδιαμόρφωση ολοκληρώθηκε με επιτυχία"
     }
   },
   "options": {

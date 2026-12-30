@@ -1278,3 +1278,154 @@ async def test_reconfigure_to_a_never_seen_mac_accepts_either_length(hass, no_se
             {CONF_MAC_ADDRESS: NEW_MAC, CONF_ACCESS_CODE: BLUERIIOT_KEY},
         )
     assert result["reason"] == "reconfigure_successful"
+    assert "has_conductivity" not in entry.data
+    assert "device_type" not in entry.data
+
+
+async def test_access_code_uses_password_selector_in_all_forms(hass, entry):
+    """Access code must be masked with a PASSWORD TextSelector in all 4 forms."""
+    from homeassistant.helpers import selector
+
+    entry.add_to_hass(hass)
+
+    def _assert_password(schema_dict, key):
+        field = schema_dict[key]
+        assert isinstance(field, selector.TextSelector)
+        assert field.config["type"] == selector.TextSelectorType.PASSWORD
+
+    # 1. Setup (user) form
+    with patch(DISCOVERED, return_value=[]):
+        user_form = await hass.config_entries.flow.async_init(
+            DOMAIN, context={"source": SOURCE_USER}
+        )
+    _assert_password(user_form["data_schema"].schema, CONF_ACCESS_CODE)
+
+    # 2. Reauth form
+    reauth_form = await hass.config_entries.flow.async_init(
+        DOMAIN,
+        context={"source": SOURCE_REAUTH, "entry_id": entry.entry_id},
+        data=entry.data,
+    )
+    _assert_password(reauth_form["data_schema"].schema, CONF_ACCESS_CODE)
+
+    # 3. Reconfigure form
+    reconf_form = await _start_reconfigure(hass, entry)
+    _assert_password(reconf_form["data_schema"].schema, CONF_ACCESS_CODE)
+
+    # 4. Options form
+    opt_form = await hass.config_entries.options.async_init(entry.entry_id)
+    general_schema = opt_form["data_schema"].schema["general"].schema.schema
+    _assert_password(general_schema, CONF_ACCESS_CODE)
+
+
+async def test_reconfigure_migrates_entities_device_and_probe_traits(hass, no_setup):
+    """Swapping MAC migrates entity unique_ids, device identifiers/connections,
+    and replaces device_type / has_conductivity with the new probe's traits."""
+    from homeassistant.helpers import device_registry as dr, entity_registry as er
+    from homeassistant.helpers.device_registry import CONNECTION_BLUETOOTH
+
+    entry = _probe_entry(NEW_MAC, device_type="blueriiot")
+    entry.add_to_hass(hass)
+
+    device_reg = dr.async_get(hass)
+    device = device_reg.async_get_or_create(
+        config_entry_id=entry.entry_id,
+        identifiers={(DOMAIN, NEW_MAC)},
+        connections={(CONNECTION_BLUETOOTH, NEW_MAC)},
+        name="Blue Connect Plus",
+    )
+    entity_reg = er.async_get(hass)
+    ph_ent = entity_reg.async_get_or_create(
+        "sensor",
+        DOMAIN,
+        f"{NEW_MAC}_ph",
+        config_entry=entry,
+        device_id=device.id,
+    )
+    other_ent = entity_reg.async_get_or_create(
+        "sensor",
+        DOMAIN,
+        "unrelated_unique_id",
+        config_entry=entry,
+        device_id=device.id,
+    )
+
+    unrelated_scan = SimpleNamespace(address="AA:AA:AA:AA:AA:AA", name="BC3_OTHER")
+    zodiac_scan = _info(build_frame(conductivity=1200))
+    with patch(DISCOVERED, return_value=[unrelated_scan, zodiac_scan]):
+        result = await _start_reconfigure(hass, entry)
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"],
+            {CONF_MAC_ADDRESS: MAC, CONF_ACCESS_CODE: ACCESS_CODE},
+        )
+    assert result["reason"] == "reconfigure_successful"
+    assert entry.data[CONF_MAC_ADDRESS] == MAC
+    assert entry.data["has_conductivity"] is True
+    assert "device_type" not in entry.data
+
+    migrated_ph = entity_reg.async_get(ph_ent.entity_id)
+    assert migrated_ph is not None
+    assert migrated_ph.unique_id == f"{MAC}_ph"
+    untouched = entity_reg.async_get(other_ent.entity_id)
+    assert untouched is not None
+    assert untouched.unique_id == "unrelated_unique_id"
+
+    migrated_device = device_reg.async_get(device.id)
+    assert migrated_device is not None
+    assert migrated_device.identifiers == {(DOMAIN, MAC)}
+    assert migrated_device.connections == {(CONNECTION_BLUETOOTH, MAC)}
+
+
+async def test_reconfigure_to_blueriiot_sets_device_type_and_handles_discovery_in_progress(
+    hass, no_setup
+):
+    """Reconfiguring to a discovered B20* probe succeeds even when a discovery
+    flow is pending, drops has_conductivity, and sets device_type=blueriiot."""
+    entry = _probe_entry(NEW_MAC, has_conductivity=True)
+    entry.add_to_hass(hass)
+
+    b20_info = _info(name=B20_NAME)
+    with patch(DISCOVERED, return_value=[b20_info]):
+        discovery = await hass.config_entries.flow.async_init(
+            DOMAIN, context={"source": SOURCE_BLUETOOTH}, data=b20_info
+        )
+        assert discovery["type"] is FlowResultType.FORM
+
+        result = await _start_reconfigure(hass, entry)
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"],
+            {CONF_MAC_ADDRESS: MAC, CONF_ACCESS_CODE: BLUERIIOT_KEY},
+        )
+    assert result["reason"] == "reconfigure_successful"
+    assert entry.data[CONF_MAC_ADDRESS] == MAC
+    assert entry.data["device_type"] == "blueriiot"
+    assert "has_conductivity" not in entry.data
+
+
+async def test_user_flow_succeeds_while_bluetooth_discovery_in_progress(hass, no_setup):
+    """Adding a discovered Blue Connect via Add integration must not abort with
+    already_in_progress when its Bluetooth discovery flow is pending."""
+    from custom_components.blue_connect_local.config_flow import CONF_MANUAL_MAC
+
+    info = _info(build_frame(conductivity=1200))
+    with patch(DISCOVERED, return_value=[info]):
+        discovery = await hass.config_entries.flow.async_init(
+            DOMAIN, context={"source": SOURCE_BLUETOOTH}, data=info
+        )
+        assert discovery["type"] is FlowResultType.FORM
+
+        user_flow = await hass.config_entries.flow.async_init(
+            DOMAIN, context={"source": SOURCE_USER}
+        )
+        assert user_flow["type"] is FlowResultType.FORM
+        result = await hass.config_entries.flow.async_configure(
+            user_flow["flow_id"],
+            {
+                CONF_MANUAL_MAC: MAC,
+                CONF_ACCESS_CODE: ACCESS_CODE,
+                **_sections(),
+            },
+        )
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["data"][CONF_MAC_ADDRESS] == MAC
+    assert result["result"].unique_id == MAC

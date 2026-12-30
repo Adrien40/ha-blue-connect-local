@@ -13,7 +13,12 @@ from homeassistant.components.bluetooth import (
 from homeassistant.config_entries import ConfigFlowResult
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.data_entry_flow import section
-from homeassistant.helpers import selector
+from homeassistant.helpers import (
+    device_registry as dr,
+    entity_registry as er,
+    selector,
+)
+from homeassistant.helpers.device_registry import CONNECTION_BLUETOOTH
 from homeassistant.helpers.typing import UNDEFINED
 
 from . import BlueConnectConfigEntry
@@ -59,6 +64,7 @@ from .const import (
     MODEL_BLUE_CONNECT_PLUS,
     get_blue_connect_model,
 )
+from .coordinator import find_device
 from .protocol import extract_raw_payload, parse_raw_frame
 from .validation import _flatten_sections, validate_calibration
 
@@ -68,6 +74,10 @@ MAC_PATTERN = re.compile(r"^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$")
 CHLORINE_MODEL_OPTIONS = ["chlorine", "bromine"]
 
 GENERIC_MODEL_NAME = "Blue Connect"
+
+ACCESS_CODE_SELECTOR = selector.TextSelector(
+    selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD)
+)
 
 
 def _schema(schema: dict[Any, Any]) -> Any:
@@ -252,7 +262,7 @@ class BlueConnectConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         return self.async_show_form(
             step_id="reauth_confirm",
-            data_schema=_schema({vol.Required(CONF_ACCESS_CODE): str}),
+            data_schema=_schema({vol.Required(CONF_ACCESS_CODE): ACCESS_CODE_SELECTOR}),
             description_placeholders={"name": reauth_entry.title},
             errors=errors,
         )
@@ -339,7 +349,9 @@ class BlueConnectConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         )
 
                         if final_mac != self._mac_address:
-                            await self.async_set_unique_id(final_mac)
+                            await self.async_set_unique_id(
+                                final_mac, raise_on_progress=False
+                            )
                             self._abort_if_unique_id_configured(reload_on_update=False)
 
                         for info in async_discovered_service_info(self.hass, False):
@@ -432,7 +444,7 @@ class BlueConnectConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         schema.update(
             {
-                vol.Optional(CONF_ACCESS_CODE, default=""): str,
+                vol.Optional(CONF_ACCESS_CODE, default=""): ACCESS_CODE_SELECTOR,
                 vol.Required("general"): section(
                     _schema(
                         {
@@ -649,10 +661,61 @@ class BlueConnectConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             ):
                 errors[CONF_ACCESS_CODE] = error
             else:
+                old_mac = str(reconfigure_entry.data.get(CONF_MAC_ADDRESS, "")).upper()
                 final_mac = mac_raw.upper()
-                if final_mac != reconfigure_entry.data.get(CONF_MAC_ADDRESS):
-                    await self.async_set_unique_id(final_mac)
+                if final_mac != old_mac:
+                    await self.async_set_unique_id(final_mac, raise_on_progress=False)
                     self._abort_if_unique_id_configured(reload_on_update=False)
+
+                    old_prefix = f"{old_mac}_"
+
+                    @callback
+                    def _migrate_entity(
+                        entity_entry: er.RegistryEntry,
+                    ) -> dict[str, Any] | None:
+                        if entity_entry.unique_id.startswith(old_prefix):
+                            suffix = entity_entry.unique_id[len(old_prefix) :]
+                            return {"new_unique_id": f"{final_mac}_{suffix}"}
+                        return None
+
+                    await er.async_migrate_entries(
+                        self.hass, reconfigure_entry.entry_id, _migrate_entity
+                    )
+
+                    device_reg = dr.async_get(self.hass)
+                    device_entry = find_device(
+                        device_reg, (DOMAIN, old_mac), reconfigure_entry.entry_id
+                    )
+                    if device_entry is not None:
+                        device_reg.async_update_device(
+                            device_entry.id,
+                            new_identifiers={(DOMAIN, final_mac)},
+                            new_connections={(CONNECTION_BLUETOOTH, final_mac)},
+                        )
+
+                    new_data: dict[str, Any] = {
+                        k: v
+                        for k, v in reconfigure_entry.data.items()
+                        if k not in ("device_type", "has_conductivity")
+                    }
+                    new_data[CONF_MAC_ADDRESS] = final_mac
+                    new_data[CONF_ACCESS_CODE] = access_code
+                    for info in async_discovered_service_info(self.hass, False):
+                        if info.address.upper() == final_mac:
+                            detected_model, has_conductivity = _model_from_service_info(
+                                info
+                            )
+                            if has_conductivity is not None:
+                                new_data["has_conductivity"] = has_conductivity
+                            if detected_model == MODEL_BLUE_CONNECT_PLUS:
+                                new_data["device_type"] = DEVICE_TYPE_BLUERIIOT
+                            break
+                else:
+                    new_data = {
+                        **reconfigure_entry.data,
+                        CONF_MAC_ADDRESS: final_mac,
+                        CONF_ACCESS_CODE: access_code,
+                    }
 
                 new_options = (
                     {**reconfigure_entry.options, CONF_ACCESS_CODE: access_code}
@@ -662,10 +725,7 @@ class BlueConnectConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 return self.async_update_reload_and_abort(
                     reconfigure_entry,
                     unique_id=final_mac,
-                    data_updates={
-                        CONF_MAC_ADDRESS: final_mac,
-                        CONF_ACCESS_CODE: access_code,
-                    },
+                    data=new_data,
                     options=new_options,
                 )
 
@@ -680,7 +740,7 @@ class BlueConnectConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     vol.Optional(
                         CONF_ACCESS_CODE,
                         default=reconfigure_entry.data.get(CONF_ACCESS_CODE, ""),
-                    ): str,
+                    ): ACCESS_CODE_SELECTOR,
                 }
             ),
             errors=errors,
@@ -893,7 +953,7 @@ class BlueConnectOptionsFlowHandler(config_entries.OptionsFlow):
                                     description={
                                         "suggested_value": current_access_code
                                     },
-                                ): str,
+                                ): ACCESS_CODE_SELECTOR,
                                 vol.Required(
                                     CONF_CHLORINE_MODEL, default=current_model
                                 ): selector.SelectSelector(

@@ -125,7 +125,8 @@
     },
     "abort": {
       "already_configured": "⚠️ Ovaj uređaj je već konfiguriran.",
-      "reauth_successful": "Ponovna autentifikacija uspjela"
+      "reauth_successful": "Ponovna autentifikacija uspjela",
+      "reconfigure_successful": "Ponovna konfiguracija je uspjela"
     }
   },
   "options": {

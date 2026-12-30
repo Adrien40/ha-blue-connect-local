@@ -125,7 +125,8 @@
     },
     "abort": {
       "already_configured": "⚠️ Este dispositivo ya está configurado.",
-      "reauth_successful": "La reautenticación se realizó correctamente"
+      "reauth_successful": "La reautenticación se realizó correctamente",
+      "reconfigure_successful": "La reconfiguración se realizó correctamente"
     }
   },
   "options": {

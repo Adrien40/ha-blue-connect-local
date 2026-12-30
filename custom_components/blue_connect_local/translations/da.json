@@ -125,7 +125,8 @@
     },
     "abort": {
       "already_configured": "⚠️ Denne enhed er allerede konfigureret.",
-      "reauth_successful": "Genautentificering lykkedes"
+      "reauth_successful": "Genautentificering lykkedes",
+      "reconfigure_successful": "Genkonfiguration lykkedes"
     }
   },
   "options": {

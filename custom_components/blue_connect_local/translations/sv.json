@@ -125,7 +125,8 @@
     },
     "abort": {
       "already_configured": "⚠️ Den här enheten är redan konfigurerad.",
-      "reauth_successful": "Omautentisering lyckades"
+      "reauth_successful": "Omautentisering lyckades",
+      "reconfigure_successful": "Omkonfigureringen lyckades"
     }
   },
   "options": {
